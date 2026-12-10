@@ -1,5 +1,5 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: %i[ show edit update destroy ]
+  before_action :set_task, only: %i[ show edit update destroy toggle ]
 
   # GET /tasks or /tasks.json
   def index
@@ -55,6 +55,18 @@ class TasksController < ApplicationController
       format.html { redirect_to tasks_path, notice: "Task was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
+  end
+
+  # PATCH /tasks/1/toggle
+  def toggle
+    @task.update(done: !@task.done)
+    redirect_back fallback_location: tasks_path, status: :see_other
+  end
+
+  # GET /tasks/completed
+  def completed
+    @tasks = Task.where(done: true)
+    render :index
   end
 
   private
