@@ -4,9 +4,16 @@
 
 <h1>Tasks</h1>
 
+<p>
+  <%= link_to "All tasks", tasks_path %> |
+  <%= link_to "Completed tasks", completed_tasks_path %>
+</p>
+
 <div id="tasks">
   <% @tasks.each do |task| %>
     <%= render task %>
+    <%= button_to (task.done ? "Mark as not done" : "Mark as done"),
+                  toggle_task_path(task), method: :patch %>
     <p>
       <%= link_to "Show this task", task %>
     </p>
